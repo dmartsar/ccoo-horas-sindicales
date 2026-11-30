@@ -2,6 +2,18 @@ name: Tarea para un agente
 description: Encargo para Cursor, Codex o Abacus. La entrega es siempre un PR.
 title: "[tarea] "
 body:
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan y tiempo estimado
+      description: "Primero, para que David decida si espera: pasos numerados y duración estimada en horquilla (p. ej. 20–40 min). El agente confirma o corrige esta estimación en su primer comentario y avisa si se va a pasar."
+      value: |
+        Plan:
+        1.
+        2.
+        Tiempo estimado: 
+    validations:
+      required: true
   - type: dropdown
     id: agente
     attributes:
