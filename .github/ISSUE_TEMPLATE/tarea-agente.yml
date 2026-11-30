@@ -1,0 +1,58 @@
+name: Tarea para un agente
+description: Encargo para Cursor, Codex o Abacus. La entrega es siempre un PR.
+title: "[tarea] "
+body:
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan y tiempo estimado
+      description: "Primero, para que David decida si espera: pasos numerados y duración estimada en horquilla (p. ej. 20–40 min). El agente confirma o corrige esta estimación en su primer comentario y avisa si se va a pasar."
+      value: |
+        Plan:
+        1.
+        2.
+        Tiempo estimado: 
+    validations:
+      required: true
+  - type: dropdown
+    id: agente
+    attributes:
+      label: Agente
+      description: Pon también la etiqueta agente:<nombre>.
+      options:
+        - cursor
+        - codex
+        - abacus
+    validations:
+      required: true
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+    validations:
+      required: true
+  - type: textarea
+    id: alcance
+    attributes:
+      label: Alcance y ficheros
+      description: Qué se puede tocar y qué no.
+    validations:
+      required: true
+  - type: textarea
+    id: hecho
+    attributes:
+      label: Criterio de hecho
+      description: Cómo se comprueba que está bien.
+    validations:
+      required: true
+  - type: checkboxes
+    id: reglas
+    attributes:
+      label: Reglas comunes (AGENTS.md)
+      options:
+        - label: Trabajo en rama agente/<agente>-<tarea>; nunca push a main.
+          required: true
+        - label: Sin secretos ni datos personales en el código, los tests o el PR.
+          required: true
+        - label: Entrego un PR con la plantilla (identificación y salida literal de las pruebas).
+          required: true
